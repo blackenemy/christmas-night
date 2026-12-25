@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คืนคริสต์มาส</title>
-<meta name="claude:search" content="ควิซเนื้อเรื่องแนวทำนายดวงคืนคริสต์มาส เดินผ่านคืนหิมะตกแปดฉาก เลือกผ้าพันคอ เส้นทาง เพื่อนร่วมทาง และคำอธิษฐาน แล้วเปิดกล่องเป็นต้นคริสต์มาสของตัวเองพร้อมคำทำนายปีหน้า">
+<meta name="claude:search" content="ควิซเนื้อเรื่องคืนคริสต์มาส เดินผ่านคืนหิมะตกแปดฉาก เลือกผ้าพันคอ เส้นทาง เพื่อนร่วมทาง และคำอธิษฐาน แล้วเปิดกล่องเป็นต้นคริสต์มาสของตัวเองพร้อมคำอวยพรสำหรับปีหน้า">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Chonburi&display=swap" rel="stylesheet">
@@ -228,37 +228,28 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
   .hot .lab { font-size: 14px; padding: 2px 8px; }
 }
 
-/* ---------- กล่องและผลทำนาย ---------- */
+/* ---------- กล่องและคำอวยพร ---------- */
 #scene-open { animation: fadein 0.8s ease-out; }
 @keyframes fadein { from { opacity: 0; } }
 #open-stage { position: absolute; inset: 0; }
 #open-pre { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: max(3vh, env(safe-area-inset-bottom)); text-align: center; }
-#result { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 43%; overflow-y: auto; padding: 30px 22px max(16px, env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(rgba(10, 13, 38, 0), rgba(10, 13, 38, 0.93) 30px, #0a0d26 120px); animation: rise 0.8s ease-out both; }
-#result p { margin: 0 0 10px; }
-#r-owner { color: #ffd98f; font-weight: 600; }
-#result h1 { font-size: clamp(30px, 3.4vw, 46px); margin: 0 0 6px; color: #fff4dc; }
-#r-summary { font-weight: 600; font-size: 1.08em; }
-#r-fortune { line-height: 1.8; }
-#result h2 { font-size: 19px; margin: 22px 0 8px; color: #ffd98f; }
-#r-list { list-style: none; margin: 0; padding: 0; text-align: left; }
-#r-list li { padding: 8px 10px; border-bottom: 1px solid rgba(255, 240, 220, 0.16); border-radius: 8px; transition: background 0.3s; }
-#r-list strong { display: block; color: #ffe2a0; }
-#r-list li.hit { background: #3b2f5e; box-shadow: 0 0 0 2px var(--gold); }
+#result { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; max-height: 100%; overflow-y: auto; padding: 30px 14px max(10px, env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(rgba(10, 13, 38, 0), rgba(10, 13, 38, 0.9) 34px, #0a0d26 110px); animation: rise 0.8s ease-out both; }
+#result p { margin: 0; }
+#r-owner { color: #ffd98f; font-weight: 600; font-size: 17px; }
+#result h1 { font-size: clamp(30px, 3.4vw, 46px); margin: 0 0 8px; color: #fff4dc; }
+#result #r-bless { font-size: 20px; line-height: 1.6; margin-bottom: 14px; }
+#r-bless span { display: block; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 6px; }
+#result .actions { gap: 0 4px; margin: 6px 0 0; }
+#result .actions button { min-height: 44px; font-size: 14px; }
 #copy-text { width: 100%; font-size: 14px; border-radius: 10px; padding: 10px; background: #fff8f0; color: #2a0a12; }
-.fun { font-size: 13px; color: #c9c6e0; margin-top: 12px !important; }
-@media (max-width: 899px) {
-  /* เนื้อความที่เลื่อนพ้นขอบบนค่อย ๆ จางหาย ไม่ซ้อนบนหิมะ */
-  #result { padding: 24px 18px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(10, 13, 38, 0.86), #0a0d26 80px);
-    -webkit-mask-image: linear-gradient(transparent, #000 24px); mask-image: linear-gradient(transparent, #000 24px); }
-  #result h1 { font-size: 28px; }
-  #r-summary, #r-fortune { font-size: 15px; }
-  #result #r-fortune { line-height: 1.65; }
-  #result p { margin-bottom: 6px; }
-}
 @media (min-width: 900px) {
   #open-pre { left: auto; right: 40px; width: 380px; bottom: auto; top: 50%; translate: 0 -50%; }
-  #result { left: auto; top: 0; width: 440px; height: auto; padding: 48px 32px 24px; background: linear-gradient(90deg, rgba(10, 13, 38, 0), rgba(10, 13, 38, 0.94) 36px); }
+  #result { left: auto; top: 0; width: 460px; display: flex; flex-direction: column; justify-content: safe center; align-items: center; padding: 32px; background: linear-gradient(90deg, rgba(10, 13, 38, 0), rgba(10, 13, 38, 0.9) 60px); }
+  #result > * { flex: none; max-width: 100%; }
+  #result #r-bless { font-size: 24px; margin-bottom: 24px; }
+  #result #r-owner { font-size: 20px; }
+  #copy-text { align-self: stretch; }
 }
 #share { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 14px 16px 12px; border: 1px solid rgba(255, 217, 143, 0.4); border-radius: 18px; background: #141838; color: var(--ink); text-align: center; overflow-y: auto; }
 #share::backdrop { background: rgba(5, 6, 15, 0.82); }
@@ -283,7 +274,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 
     <div id="poster" hidden>
       <h1 tabindex="-1">คืนคริสต์มาส</h1>
-      <p>เดินผ่านคืนหิมะตกแปดฉาก เลือกตามใจ แล้วเปิดกล่องดูต้นคริสต์มาสของคุณ</p>
+      <p>เดินผ่านคืนหิมะตกแปดฉาก เลือกตามใจ แล้วเปิดกล่องรับต้นคริสต์มาสกับคำอวยพรของคุณ</p>
       <button type="button" class="big" id="btn-start">ออกเดินทาง</button>
       <button type="button" class="link" id="btn-old">ดูต้นเดิม</button>
     </div>
@@ -309,23 +300,15 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     <div id="result" hidden>
       <p id="r-owner"></p>
       <h1 id="r-title" tabindex="-1"></h1>
-      <p id="r-summary"></p>
-      <p id="r-fortune"></p>
+      <p id="r-bless"></p>
       <button type="button" class="big" id="btn-share">แชร์ลงสตอรี่ IG</button>
-      <div class="more">
-        <h2>แต่ละชิ้นบนต้นหมายถึงอะไร</h2>
-        <ul id="r-list"></ul>
-        <h2>ต้นที่เข้ากับคุณ</h2>
-        <p><strong id="r-match"></strong><br><span id="r-why"></span></p>
-        <div class="actions">
-          <button type="button" class="ghost" id="btn-copy">คัดลอกผลไปส่งเพื่อน</button>
-          <button type="button" class="link" id="btn-edit">แก้คำอธิษฐาน</button>
-          <button type="button" class="link" id="btn-again">เล่นใหม่</button>
-        </div>
-        <p id="copy-msg" role="status"></p>
-        <textarea id="copy-text" rows="6" readonly aria-label="ผลทำนายสำหรับคัดลอก" hidden></textarea>
+      <div class="actions">
+        <button type="button" class="link" id="btn-copy">คัดลอกคำอวยพร</button>
+        <button type="button" class="link" id="btn-edit">แก้คำอธิษฐาน</button>
+        <button type="button" class="link" id="btn-again">เล่นใหม่</button>
       </div>
-      <p class="fun">คำทำนายเพื่อความสนุก</p>
+      <p id="copy-msg" role="status"></p>
+      <textarea id="copy-text" rows="5" readonly aria-label="คำอวยพรสำหรับคัดลอก" hidden></textarea>
     </div>
     <dialog id="share" aria-labelledby="share-title">
       <h2 id="share-title">แชร์ลงสตอรี่</h2>
@@ -1398,8 +1381,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
       const sp = spec(mk({ birth: '2000-' + String(m).padStart(2, '0') + '-10' }));
       check(sp.month === m && sp.ornament === ORNAMENTS[m - 1] && sp.small.length === 8, 'เครื่องประดับเดือน ' + m);
     }
-    // ทุกชุดคำตอบ: สร้าง spec ได้ และจุดกดไม่ทับกันที่จอกว้าง/มือถือ
-    const sizes = [[1280, 800], [900, 700], [375, 812], [375, 667]];
+    // ทุกชุดคำตอบ: สร้าง spec ได้
     let combos = 0;
     const walk = (keys, over) => {
       if (keys.length) { CHOICES[keys[0]].forEach((v) => walk(keys.slice(1), Object.assign({}, over, { [keys[0]]: v }))); return; }
@@ -1407,29 +1389,16 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
         const sp = spec(mk(Object.assign({ birth: '2000-01-' + String(1 + (combos % 31)).padStart(2, '0') }, over)));
         combos++;
         check(sp.path === over.path && sp.wish === over.wish && sp.lights.length === sp.light.count, 'spec ไม่ตรงคำตอบ');
-        if (!window.Opening) return;
-        for (const [W, H] of sizes) {
-          const hits = window.Opening.hits(sp, W, H);
-          check(hits.length === 9, 'จุดกดไม่ครบ');
-          hits.forEach((a, i) => {
-            const h = a.size / 2;
-            check(a.size >= 44 && a.x - h >= 0 && a.x + h <= W && a.y - h >= 0 && a.y + h <= H, `จุดกด ${a.key} หลุดจอ ${W}x${H}`);
-            hits.slice(i + 1).forEach((b) => {
-              const gap = (a.size + b.size) / 2 - 0.5;
-              check(Math.abs(a.x - b.x) >= gap || Math.abs(a.y - b.y) >= gap, `จุดกด ${a.key}/${b.key} ทับกัน ${W}x${H} ${sp.day}`);
-            });
-          });
-        }
       } catch (e) { check(false, 'error ' + e.message + ' ' + JSON.stringify(over)); }
     };
     walk(Object.keys(CHOICES), {});
     check(combos === 4 * 4 * 3 * 4 * 3 * 4, 'จำนวนชุดคำตอบ ' + combos);
     fails.forEach((f) => console.error('selfCheck: ' + f));
-    if (!fails.length) console.log(`selfCheck ok (${combos} ชุด${window.Opening ? ' + จุดกด' : ''})`);
+    if (!fails.length) console.log(`selfCheck ok (${combos} ชุด)`);
     return fails.length === 0;
   }
 
-  window.Tree = { spec, build, selfCheck, ORNAMENTS };
+  window.Tree = { spec, build, selfCheck };
 })();
 </script>
 <script>
@@ -1727,7 +1696,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 
   function layoutFor(W, H) {
     const wide = W >= 900;
-    const areaH = wide ? H : H * 0.58;
+    const areaH = wide ? H : H * 0.6;
     // กว้าง: ต้นที่ 36% เว้นขวา ~440px; แคบ: ต้น+สัตว์+ฝากล่อง (กว้างรวม ~1S) อยู่ครบส่วนบน
     const S = Math.min(areaH * 0.93 / 1.24, wide ? Math.min((W * 0.64 - 440) / 0.48, W * 0.36 / 0.46) : W * 0.98);
     const ground = areaH * (wide ? 0.93 : 0.95);
@@ -1738,55 +1707,6 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     return { W, H, wide, S, ground, cx, big, friend, small: S * 0.25, tip: ground - S * 1.11, horizon: ground - S * 0.2 };
   }
 
-  const NAMES = {
-    friend: { deer: 'กวาง', cat: 'แมว', owl: 'นกฮูก', wolf: 'หมาป่า' },
-    keepsake: { key: 'กุญแจ', letter: 'จดหมาย', clock: 'นาฬิกา', musicbox: 'กล่องดนตรี' },
-    path: { forest: 'ป่าสน', sea: 'ชายทะเล', city: 'เมือง', mountain: 'ภูเขา' }
-  };
-
-  // จุดกดของแต่ละชิ้น (ฟังก์ชันบริสุทธิ์ ให้ selfCheck ตรวจการทับกันได้)
-  function hits(spec, W, H) {
-    const L = layoutFor(W, H);
-    const { S, cx, tip, ground } = L;
-    const list = [];
-    const add = (key, x, y, size, label) => list.push({ key, x, y, size: Math.max(44, size), label });
-    const at = (p) => [cx + p.x * S, tip + p.y * S];
-    const lm = landmark(spec.path, W, H, L.horizon);
-    add('top', cx, tip + S * 0.02, S * 0.11, 'ยอดต้น: ' + spec.ornament);
-    add('wish', cx + S * 0.2, tip + S * 0.07, 0, 'แสงคำอธิษฐานรอบยอดต้น');
-    add('keepsake', ...at(spec.keepsake), S * 0.15, 'ของดูต่างหน้า: ' + NAMES.keepsake[spec.keepsakeKind]);
-    add('friend', L.friend.x, L.friend.y - L.friend.size * 0.42, Math.min(110, S * 0.18), 'เพื่อนร่วมทาง: ' + NAMES.friend[spec.friend]);
-    add('path', lm.x, lm.y, 56, 'ฉากหลังจากเส้นทาง: ' + NAMES.path[spec.path]);
-    add('letgo', cx - S * 0.05, ground - S * 0.04, 0, 'หิมะของสิ่งที่วางลง');
-    add('color', cx - S * 0.23, tip + S * 0.74, 0, 'สีใบต้นไม้ที่เลือก');
-    // ลูกบอลกับดวงไฟ: เลือกดวงที่ห่างจุดอื่นที่สุด
-    const far = (points) => points.map(at).reduce((best, p) => {
-      const gap = Math.min(...list.map((h) => Math.max(Math.abs(h.x - p[0]), Math.abs(h.y - p[1])) - h.size / 2));
-      return gap > best.gap ? { p, gap } : best;
-    }, { gap: -Infinity }).p;
-    add('balls', ...far(spec.balls), 0, `ลูกบอล ${spec.day} ลูกจากวันเกิด`);
-    add('house', ...far(spec.lights), 0, 'แสงไฟจากบ้านที่เจอ');
-    // ดันคู่ที่ยังทับกันออกจากกัน
-    const fit = (h) => {
-      h.x = clamp(h.x, h.size / 2, W - h.size / 2);
-      h.y = clamp(h.y, h.size / 2, H - h.size / 2);
-    };
-    list.forEach(fit);
-    for (let pass = 0; pass < 80; pass++) {
-      let moved = false;
-      list.forEach((a, i) => list.slice(i + 1).forEach((b) => {
-        const gap = (a.size + b.size) / 2 + 1;
-        const ox = gap - Math.abs(a.x - b.x), oy = gap - Math.abs(a.y - b.y);
-        if (ox <= 0 || oy <= 0) return;
-        const k = ox < oy ? 'x' : 'y', d = (Math.min(ox, oy) / 2) * (a[k] <= b[k] ? -1 : 1);
-        a[k] += d; b[k] -= d; fit(a); fit(b);
-        moved = true;
-      }));
-      if (!moved) break;
-    }
-    return list;
-  }
-
   function mount(container, answers, opts) {
     const o = opts || {};
     const dpr = o.poster ? 2 : Math.min(window.devicePixelRatio || 1, 2);
@@ -1794,9 +1714,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     const cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
     cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;display:block';
-    const layer = document.createElement('div');
-    layer.style.cssText = 'position:absolute;inset:0;pointer-events:none';
-    container.append(cv, layer);
+    container.append(cv);
     const ctx = cv.getContext('2d');
     const spec = window.Tree.spec(answers);
     const C = window.Color;
@@ -1821,53 +1739,6 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     const order = spec.lights.map((l, i) => i).sort((a, b) => spec.lights[b].y - spec.lights[a].y);
     const rank = [];
     order.forEach((idx, r) => { rank[idx] = r / order.length; });
-
-    const buttons = {};
-    ['balls', 'top', 'color', 'path', 'friend', 'house', 'keepsake', 'letgo', 'wish'].forEach((key) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'piece-hit';
-      b.dataset.key = key;
-      b.style.cssText = 'position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;border-radius:50%;cursor:pointer;pointer-events:auto';
-      b.hidden = true;
-      b.addEventListener('click', () => o.onPiece && o.onPiece(key));
-      layer.append(b);
-      buttons[key] = b;
-    });
-
-    let marks = [];
-    function drawMarks(g, now) {
-      marks.forEach((m, i) => {
-        const beat = reduced ? 0.6 : Math.pow(0.5 + 0.5 * Math.sin(now / 420 + i * 2.1), 2);
-        const r = reduced ? 3 : 4 + 6 * beat;
-        glow(g, halo, m.x, m.y, r * 2.2, 0.35 + 0.5 * beat);
-        g.globalAlpha = 0.55 + 0.45 * beat;
-        g.fillStyle = '#fffdf2';
-        g.beginPath();
-        if (reduced) g.arc(m.x, m.y, r, 0, TAU);
-        else {
-          g.moveTo(m.x, m.y - r);
-          for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) g.quadraticCurveTo(m.x, m.y, m.x + dx * r, m.y + dy * r);
-        }
-        g.fill();
-        g.globalAlpha = 1;
-      });
-    }
-
-    function placeHits() {
-      marks = [];
-      hits(spec, L.W, L.H).forEach((h) => {
-        // ชิ้นที่มีรูปใหญ่ วางประกายเยื้องมุม ไม่ทับหน้า
-        const off = { friend: [0.34, -0.3], keepsake: [0.36, 0.1], top: [0.3, 0.22] }[h.key] || [0, 0];
-        marks.push({ x: h.x + off[0] * h.size, y: h.y + off[1] * h.size });
-        const b = buttons[h.key];
-        b.setAttribute('aria-label', h.label);
-        b.style.left = h.x + 'px';
-        b.style.top = h.y + 'px';
-        b.style.width = b.style.height = h.size + 'px';
-        b.hidden = !done;
-      });
-    }
 
     // ความสูงต้นขณะโต 0..1
     const growth = (t) => easeInOut(span(t, T.grow, T.growDur));
@@ -2194,13 +2065,12 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
       drawAir(ctx, t, now);
       drawFriend(ctx, t, now);
       drawSnow(ctx, now, true);
-      if (done && !o.poster) drawMarks(ctx, now);
     }
 
     function complete() {
       if (done || dead) return;
       done = true;
-      if (tree) { prerenderStill(); placeHits(); render(performance.now()); }
+      if (tree) { prerenderStill(); render(performance.now()); }
       if (o.onDone) o.onDone();
     }
     function frame(now) {
@@ -2225,7 +2095,6 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
       bg = backdrop(L, answers.color, spec.path, answers.name, dpr);
       tree = window.Tree.build(spec, L.S, dpr);
       if (done) prerenderStill();
-      placeHits();
       render(performance.now());
       loop();
     }
@@ -2257,7 +2126,6 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
         observer.disconnect();
         document.removeEventListener('visibilitychange', onVisibility);
         cv.remove();
-        layer.remove();
       }
     };
   }
@@ -2275,7 +2143,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     return m.canvas;
   }
 
-  window.Opening = { mount, hits, story };
+  window.Opening = { mount, story };
 })();
 </script>
 <script>
@@ -2694,61 +2562,60 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 })();
 </script>
 <script>
-/* เนื้อหาควิซ: ตัวเลือก คำตอบรับ ความหมาย ชื่อต้น และคำทำนาย (ข้อมูลล้วน ไม่แตะ DOM) */
+/* เนื้อหาควิซ: ตัวเลือก คำตอบรับ ชื่อต้น และคำอวยพร (ข้อมูลล้วน ไม่แตะ DOM) */
 (function () {
   "use strict";
   const MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
   const SCARVES = [["แดงเบอร์รี", "#c0392b"], ["ส้มอิฐ", "#e67e22"], ["เหลืองน้ำผึ้ง", "#f1c40f"], ["เขียวสน", "#27875a"], ["ฟ้าน้ำแข็ง", "#3498db"], ["ม่วงพลัม", "#8e5bb5"], ["ชมพูแก้มเย็น", "#e8799f"], ["ขาวหิมะ", "#eef1f4"]];
 
-  // ตัวเลือกแต่ละข้อ: [ป้าย, ประโยคตอบรับ, ความหมายบนต้น]
+  // ตัวเลือกแต่ละข้อ: [ป้าย, ประโยคตอบรับ]
   const Q = {
     path: {
-      forest: ["ป่าสน", "ป่าเงียบพอให้ได้ยินความคิดตัวเอง", "เส้นทางป่าสน: คุณชอบคิดให้ถี่ถ้วนก่อนก้าว และมักเห็นรายละเอียดที่คนอื่นเดินผ่าน แต่บางครั้งคิดวนนานไปหน่อย"],
-      sea: ["ทะเล", "ได้กลิ่นเกลือลอยมากับหิมะแล้ว", "เส้นทางทะเล: ใจคุณกว้างและปรับตามสถานการณ์เก่ง ระวังแค่ปล่อยให้กระแสของคนอื่นพาไปไกลจากที่ตั้งใจ"],
-      city: ["เมือง", "ไฟทุกดวงมีคนกำลังรอใครบางคน", "เส้นทางเมือง: คุณได้แรงจากผู้คนและเรื่องใหม่ ๆ ระวังวันที่แน่นจนลืมถามตัวเองว่าเหนื่อยไหม"],
-      mountain: ["ภูเขา", "ทางชัน แต่ข้างบนเห็นดาวชัดที่สุด", "เส้นทางภูเขา: คุณอดทนกับเป้าที่อยู่ไกลได้ดี ระวังแค่การแบกทุกอย่างไว้คนเดียวจนไม่ยอมขอแรงใคร"]
+      forest: ["ป่าสน", "ป่าเงียบพอให้ได้ยินความคิดตัวเอง"],
+      sea: ["ทะเล", "ได้กลิ่นเกลือลอยมากับหิมะแล้ว"],
+      city: ["เมือง", "ไฟทุกดวงมีคนกำลังรอใครบางคน"],
+      mountain: ["ภูเขา", "ทางชัน แต่ข้างบนเห็นดาวชัดที่สุด"]
     },
     friend: {
-      deer: ["กวาง", "กวางก้มหัวให้เบา ๆ แล้วเดินเคียงข้าง", "กวางร่วมทาง: คุณอ่อนโยนและรับรู้อารมณ์คนรอบตัวไว จนบางทีเก็บของเขามาเป็นของตัวเอง"],
-      cat: ["แมว", "แมวทำเป็นไม่สนใจ แต่เดินตามมาแล้ว", "แมวร่วมทาง: คุณรักอิสระและรู้ว่าอะไรคือพื้นที่ของตัวเอง คนที่เข้าใจข้อนี้จะอยู่กับคุณได้นาน"],
-      owl: ["นกฮูก", "นกฮูกกะพริบตาหนึ่งที เหมือนรู้อยู่แล้ว", "นกฮูกร่วมทาง: คุณฟังมากกว่าพูดและมองออกว่าอะไรอยู่ใต้คำพูด อย่าลืมบอกความคิดตัวเองออกมาบ้าง"],
-      wolf: ["หมาป่า", "หมาป่าเดินมาประกบ ไม่ปล่อยให้คุณเดินคนเดียว", "หมาป่าร่วมทาง: คุณรักใครแล้วปกป้องเต็มที่ ความตรงของคุณมีค่า ถ้าลดน้ำเสียงลงนิดจะไปถึงใจกว่า"]
+      deer: ["กวาง", "กวางก้มหัวให้เบา ๆ แล้วเดินเคียงข้าง"],
+      cat: ["แมว", "แมวทำเป็นไม่สนใจ แต่เดินตามมาแล้ว"],
+      owl: ["นกฮูก", "นกฮูกกะพริบตาหนึ่งที เหมือนรู้อยู่แล้ว"],
+      wolf: ["หมาป่า", "หมาป่าเดินมาประกบ ไม่ปล่อยให้คุณเดินคนเดียว"]
     },
     house: {
-      knock: ["เคาะประตู", "ประตูแง้มออก กลิ่นขนมอบลอยมา", "การเคาะประตู: คุณกล้าเริ่มก่อนแม้ยังไม่รู้ว่าข้างในเป็นอย่างไร และนั่นทำให้ได้เจอคนดี ๆ"],
-      peek: ["แอบมองที่หน้าต่าง", "ข้างในมีเก้าอี้ว่างตัวหนึ่งข้างเตาผิง", "การมองที่หน้าต่าง: คุณขอดูให้แน่ใจก่อนเปิดใจ รอบคอบดี แต่บางที่เขาก็รอให้คุณส่งเสียง"],
-      pass: ["เดินผ่านไปเงียบ ๆ", "คุณปล่อยให้แสงไฟนั้นเป็นของเขาต่อไป", "การเดินผ่านไป: คุณเกรงใจและพึ่งตัวเองได้ดี แต่การรับน้ำใจคนอื่นบ้างไม่ได้ทำให้คุณอ่อนแอ"]
+      knock: ["เคาะประตู", "ประตูแง้มออก กลิ่นขนมอบลอยมา"],
+      peek: ["แอบมองที่หน้าต่าง", "ข้างในมีเก้าอี้ว่างตัวหนึ่งข้างเตาผิง"],
+      pass: ["เดินผ่านไปเงียบ ๆ", "คุณปล่อยให้แสงไฟนั้นเป็นของเขาต่อไป"]
     },
     keepsake: {
-      key: ["กุญแจ", "กุญแจยังอุ่นอยู่ในมือ", "กุญแจ: คุณกำลังมองหาโอกาสที่ได้ตัดสินใจเอง และคุณพร้อมกว่าที่คิด"],
-      letter: ["จดหมาย", "ลายมือบนซองคุ้นอย่างบอกไม่ถูก", "จดหมาย: ความสัมพันธ์สำคัญกับคุณมาก มีบางคำที่ยังรอได้ส่ง"],
-      clock: ["นาฬิกา", "เข็มเริ่มเดินอีกครั้งตอนคุณหยิบขึ้นมา", "นาฬิกา: คุณใส่ใจเรื่องจังหวะเวลา อย่าเร่งตัวเองเพราะเห็นคนอื่นไปก่อน"],
-      musicbox: ["กล่องดนตรี", "ทำนองเก่าดังขึ้นเบา ๆ", "กล่องดนตรี: ความทรงจำดี ๆ คือที่เติมแรงของคุณ กลับไปหามันได้โดยไม่ต้องติดอยู่ตรงนั้น"]
+      key: ["กุญแจ", "กุญแจยังอุ่นอยู่ในมือ"],
+      letter: ["จดหมาย", "ลายมือบนซองคุ้นอย่างบอกไม่ถูก"],
+      clock: ["นาฬิกา", "เข็มเริ่มเดินอีกครั้งตอนคุณหยิบขึ้นมา"],
+      musicbox: ["กล่องดนตรี", "ทำนองเก่าดังขึ้นเบา ๆ"]
     },
     letgo: {
-      worry: ["ความกังวล", "ปมเชือกคลายตัวในเปลวไฟ", "ทิ้งความกังวล: ปีนี้คุณซ้อมรับเรื่องที่ยังไม่เกิดมามากพอแล้ว"],
-      regret: ["ความเสียใจ", "ดอกไม้แห้งกลายเป็นประกายไฟเล็ก ๆ", "ทิ้งความเสียใจ: คุณเรียนรู้จากเรื่องนั้นครบแล้ว ไม่ต้องลงโทษตัวเองต่อ"],
-      tired: ["ความเหนื่อย", "รองเท้าคู่เก่าได้พักเสียที", "ทิ้งความเหนื่อย: คุณเดินมาไกลกว่าที่ตัวเองยอมรับ การพักคือส่วนหนึ่งของทาง"]
+      worry: ["ความกังวล", "ปมเชือกคลายตัวในเปลวไฟ"],
+      regret: ["ความเสียใจ", "ดอกไม้แห้งกลายเป็นประกายไฟเล็ก ๆ"],
+      tired: ["ความเหนื่อย", "รองเท้าคู่เก่าได้พักเสียที"]
     },
     wish: {
-      love: ["ความรัก", "ดาวสีชมพูรับคำอธิษฐานไว้แล้ว", "ดาวความรัก: คุณอยากเป็นที่รักในแบบที่เป็นตัวเองจริง ๆ"],
-      work: ["งาน", "ดาวสีทองสว่างวาบขึ้นหนึ่งจังหวะ", "ดาวการงาน: คุณอยากให้สิ่งที่ลงแรงไปมีความหมายและมีคนเห็น"],
-      health: ["สุขภาพ", "ดาวสีเขียวทิ้งหางยาวอย่างใจเย็น", "ดาวสุขภาพ: คุณอยากมีแรงพอจะอยู่กับสิ่งที่รักไปนาน ๆ"],
-      begin: ["เริ่มใหม่", "ดาวสีฟ้าพุ่งไปยังฟ้าฝั่งที่ยังว่าง", "ดาวเริ่มใหม่: มีหน้ากระดาษหนึ่งที่คุณพร้อมจะเขียนใหม่แล้ว"]
+      love: ["ความรัก", "ดาวสีชมพูรับคำอธิษฐานไว้แล้ว"],
+      work: ["งาน", "ดาวสีทองสว่างวาบขึ้นหนึ่งจังหวะ"],
+      health: ["สุขภาพ", "ดาวสีเขียวทิ้งหางยาวอย่างใจเย็น"],
+      begin: ["เริ่มใหม่", "ดาวสีฟ้าพุ่งไปยังฟ้าฝั่งที่ยังว่าง"]
     }
   };
 
-  const MONTH_NOTE = ["เริ่มต้นได้ใจเย็น", "ใส่ใจหัวใจคนอื่น", "รักความเป็นอิสระ", "ปรับตัวได้ลื่นไหล", "ทำให้สิ่งรอบตัวงดงามขึ้น", "เก็บรักษาของสำคัญเก่ง", "เป็นแสงให้คนใกล้ตัว", "อ่อนโยนแต่ชัดเจน", "เติบโตอย่างสม่ำเสมอ", "ยืนได้สง่าแม้น้ำขุ่น", "ช่างฝันและช่างสังเกต", "ตั้งความหวังไว้สูงและไปถึง"];
-  // สีผ้าพันคอ → [ตอบรับ, ความหมาย]
+  // สีผ้าพันคอ → ประโยคตอบรับ
   const COLORS = {
-    red: ["สีที่เห็นได้จากอีกฟากทุ่งหิมะ", "คุณใจร้อนในทางที่ดี คือเห็นอะไรควรทำก็ลงมือ"],
-    orange: ["อุ่นเหมือนแสงจากครัว", "คุณทำให้วงสนทนาผ่อนคลายได้โดยไม่ต้องพยายาม"],
-    yellow: ["สว่างจนตะเกียงยังอาย", "คุณมองหาด้านที่ยังไปต่อได้เสมอ แม้วันนั้นจะยาก"],
-    green: ["กลมกลืนกับต้นสนพอดี", "คุณให้ความสำคัญกับความมั่นคงและค่อย ๆ โตอย่างมีราก"],
-    blue: ["เย็นตา แต่พันแล้วอุ่น", "คุณใจเย็นและเป็นคนที่เพื่อนเลือกเล่าเรื่องยาก ๆ ให้ฟัง"],
-    purple: ["สีของท้องฟ้าก่อนค่ำสนิท", "คุณมีโลกข้างในที่ลึก และไม่จำเป็นต้องเหมือนใคร"],
-    pink: ["แก้มกับผ้าพันคอเป็นสีเดียวกันเลย", "คุณอ่อนโยนกับคนอื่น ปีหน้าลองแบ่งให้ตัวเองบ้าง"],
-    plain: ["เรียบ สงบ และเข้าได้กับทุกอย่าง", "คุณชอบความพอดีไม่โอ้อวด คนจะค่อย ๆ รู้ว่าคุณพึ่งได้"]
+    red: "สีที่เห็นได้จากอีกฟากทุ่งหิมะ",
+    orange: "อุ่นเหมือนแสงจากครัว",
+    yellow: "สว่างจนตะเกียงยังอาย",
+    green: "กลมกลืนกับต้นสนพอดี",
+    blue: "เย็นตา แต่พันแล้วอุ่น",
+    purple: "สีของท้องฟ้าก่อนค่ำสนิท",
+    pink: "แก้มกับผ้าพันคอเป็นสีเดียวกันเลย",
+    plain: "เรียบ สงบ และเข้าได้กับทุกอย่าง"
   };
   function colorKey(hex) {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -2761,86 +2628,26 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 
   // ชื่อต้น 16 แบบ = เพื่อนร่วมทาง × คำอธิษฐาน
   const TREES = {
-    "deer-love": ["ต้นไออุ่นกลางป่า", "รักแบบเงียบ ๆ แต่จำได้ทุกเรื่องที่สำคัญกับอีกคน"],
-    "deer-work": ["ต้นก้าวเบาไปไกล", "ทำงานละเอียด ไม่เสียงดัง แต่ผลงานพูดแทนได้"],
-    "deer-health": ["ต้นลมหายใจยอดสน", "รู้ว่าความสงบคือของจำเป็น ไม่ใช่ของฟุ่มเฟือย"],
-    "deer-begin": ["ต้นเช้าแรกหลังหิมะ", "เริ่มใหม่อย่างอ่อนโยน ไม่ต้องทุบของเดิมทิ้ง"],
-    "cat-love": ["ต้นตะเกียงริมหน้าต่าง", "ให้ใจกับคนที่เลือกแล้ว และขอมีมุมของตัวเองไว้ด้วย"],
-    "cat-work": ["ต้นตาคมใต้แสงเดือน", "เลือกจังหวะเก่ง ลงแรงตรงจุดที่คุ้มที่สุด"],
-    "cat-health": ["ต้นผิงไฟยามบ่าย", "รู้จักพักก่อนหมดแรง และไม่รู้สึกผิดที่ทำแบบนั้น"],
-    "cat-begin": ["ต้นรอยเท้าบนหิมะใหม่", "อยากลองทางที่ยังไม่มีใครเหยียบ ด้วยวิธีของตัวเอง"],
-    "owl-love": ["ต้นจดหมายใต้แสงจันทร์", "แสดงความรักด้วยความเข้าใจมากกว่าคำหวาน"],
-    "owl-work": ["ต้นดาวเข็มทิศ", "มองภาพยาว คิดก่อนทำ และมักถูกถามความเห็นตอนสำคัญ"],
-    "owl-health": ["ต้นราตรีสงบ", "ฟังสัญญาณจากตัวเองเป็น ถ้ายอมเชื่อมันเสียบ้าง"],
-    "owl-begin": ["ต้นปีกกลางคืน", "ใช้เวลาคิดนาน แต่พอออกบินแล้วไม่หันกลับง่าย ๆ"],
-    "wolf-love": ["ต้นกองไฟของพวกเรา", "รักแล้วอยากให้ทุกคนในวงได้อุ่นไปด้วยกัน"],
-    "wolf-work": ["ต้นสันเขาไม่ถอย", "ยิ่งยากยิ่งตั้งใจ และพาทีมไปด้วยกันได้"],
-    "wolf-health": ["ต้นฝีเท้าแข็งแรง", "อยากแข็งแรงเพื่อดูแลคนข้างหลัง อย่าลืมให้เขาดูแลคุณด้วย"],
-    "wolf-begin": ["ต้นขอบฟ้าใหม่", "พร้อมออกจากที่คุ้นเคย ถ้ารู้ว่ามีใครเดินไปด้วย"]
+    "deer-love": "ต้นไออุ่นกลางป่า",
+    "deer-work": "ต้นก้าวเบาไปไกล",
+    "deer-health": "ต้นลมหายใจยอดสน",
+    "deer-begin": "ต้นเช้าแรกหลังหิมะ",
+    "cat-love": "ต้นตะเกียงริมหน้าต่าง",
+    "cat-work": "ต้นตาคมใต้แสงเดือน",
+    "cat-health": "ต้นผิงไฟยามบ่าย",
+    "cat-begin": "ต้นรอยเท้าบนหิมะใหม่",
+    "owl-love": "ต้นจดหมายใต้แสงจันทร์",
+    "owl-work": "ต้นดาวเข็มทิศ",
+    "owl-health": "ต้นราตรีสงบ",
+    "owl-begin": "ต้นปีกกลางคืน",
+    "wolf-love": "ต้นกองไฟของพวกเรา",
+    "wolf-work": "ต้นสันเขาไม่ถอย",
+    "wolf-health": "ต้นฝีเท้าแข็งแรง",
+    "wolf-begin": "ต้นขอบฟ้าใหม่"
   };
-  const PAIRS = [
-    ["deer-love", "wolf-work", "คนหนึ่งเติมความอ่อนโยน อีกคนเติมแรงสู้"],
-    ["deer-work", "cat-love", "ต่างคนต่างไม่เสียงดัง จึงอยู่ด้วยกันได้สบาย"],
-    ["deer-health", "wolf-begin", "คนหนึ่งชวนออกเดิน อีกคนเตือนให้หยุดพัก"],
-    ["deer-begin", "owl-health", "เริ่มใหม่ได้โดยมีคนที่ใจนิ่งคอยอยู่ข้าง"],
-    ["cat-work", "owl-love", "คิดคมทั้งคู่ แต่ดูแลกันแบบไม่ต้องพูดเยอะ"],
-    ["cat-health", "wolf-love", "คนหนึ่งสอนให้พัก อีกคนไม่ยอมให้เหงา"],
-    ["cat-begin", "owl-work", "คนหนึ่งกล้าลอง อีกคนช่วยดูแผนที่"],
-    ["owl-begin", "wolf-health", "คนหนึ่งคิดรอบคอบ อีกคนพาลงมือ"]
-  ];
-  const MATCH = {};
-  for (const [a, b, why] of PAIRS) { MATCH[a] = { key: b, why }; MATCH[b] = { key: a, why }; }
+  const title = (a) => TREES[`${a.friend}-${a.wish}`];
 
-  const LEAD = { forest: "หลังช่วงที่ต้องค่อย ๆ คลำทางเอง", sea: "เมื่อคลื่นที่ซัดไปมาเริ่มสงบลง", city: "ท่ามกลางวันที่ยุ่งจนแทบไม่ได้นั่ง", mountain: "หลังจากเดินขึ้นเนินมาพักใหญ่" };
-  const YEAR = {
-    love: "ความรักรอบตัวจะชัดขึ้นจากเรื่องเล็ก ๆ อย่างมีคนจำได้ว่าคุณชอบอะไร",
-    work: "งานที่ทำเงียบ ๆ มานานจะเริ่มมีคนเห็น และอาจมีคนชวนให้รับบทที่ใหญ่ขึ้น",
-    health: "คุณจะเจอจังหวะชีวิตที่พอดีกับตัวเองมากขึ้น ถ้าเริ่มจากนอนและกินให้เป็นเวลา",
-    begin: "จะมีหน้าว่างให้ลองสิ่งที่ผัดมานาน เริ่มจากก้าวเล็กที่ทำได้ในสัปดาห์เดียว"
-  };
-  const AFTER = { worry: "พอวางความกังวลลงได้", regret: "พอเลิกย้อนถามตัวเองเรื่องเดิม", tired: "พอยอมให้ตัวเองได้พักจริง ๆ" };
-  const DO = {
-    knock: "คุณจะกล้าทักก่อน และประตูที่คิดว่าปิดจะเปิดง่ายกว่าที่คาด",
-    peek: "คุณจะมองอะไรออกชัดขึ้น แค่อย่าดูนานจนโอกาสเดินเลยไป",
-    pass: "คุณจะเลือกเดินผ่านเรื่องที่ไม่ใช่ได้อย่างสบายใจ แล้วมีแรงเหลือให้เรื่องที่ใช่"
-  };
-  const GIFT = {
-    key: "ราวกลางปีอาจมีทางเลือกหนึ่งที่คุณเปิดได้เอง ไม่ต้องรอใครอนุญาต",
-    letter: "คนที่ห่างกันไปอาจส่งข่าวมา ลองตอบเลยโดยไม่ต้องคิดคำให้สวย",
-    clock: "บางเรื่องจะมาช้ากว่าที่หวัง แต่ไม่ได้สาย อย่าเอาไปเทียบกับนาฬิกาของใคร",
-    musicbox: "ของเก่าที่เคยรักจะกลับมาเติมแรง ลองแบ่งเวลาให้มันอีกครั้ง"
-  };
-
-  const treeKey = (a) => `${a.friend}-${a.wish}`;
-  const birthParts = (a) => String(a.birth).split("-").map(Number);
-
-  // คำทำนาย 3 ประโยค อ่านต่อกันเป็นเรื่องเดียว
-  function fortune(a) {
-    return `${a.name} ${LEAD[a.path]} ปีหน้า${YEAR[a.wish]} ${AFTER[a.letgo]} ${DO[a.house]} ${GIFT[a.keepsake]}`;
-  }
-  // ความหมายของแต่ละชิ้นบนต้น [key, หัวข้อ, ประโยค]
-  function meanings(a, ornament) {
-    const [, m, d] = birthParts(a);
-    const pick = (q) => Q[q][a[q]];
-    return [
-      ["balls", `ลูกบอล ${d} ลูก`, `มาจากวันที่ ${d} แต่ละลูกคือเรื่องดี ๆ ที่คุณยังเก็บเพิ่มได้อีก`],
-      ["top", `ยอด${ornament}`, `ของเดือน${MONTHS[m - 1]} บอกว่าคุณเป็นคนที่${MONTH_NOTE[m - 1]}`],
-      ["color", "สีใบจากผ้าพันคอ", COLORS[colorKey(a.color)][1]],
-      ...["path", "friend", "house", "keepsake", "letgo", "wish"].map((q) => {
-        const text = pick(q)[2], cut = text.indexOf(": ");
-        return [q, text.slice(0, cut), text.slice(cut + 2)];
-      })
-    ];
-  }
-  function result(a, ornament) {
-    const key = treeKey(a), match = MATCH[key];
-    return {
-      title: TREES[key][0], summary: TREES[key][1], fortune: fortune(a),
-      match: TREES[match.key][0], why: match.why, meanings: meanings(a, ornament)
-    };
-  }
-
-  // คำอวยพรบนการ์ดแชร์ = ท่อนสิ่งที่วางลง + ท่อนคำอธิษฐาน
+  // คำอวยพรบนหน้าผลและการ์ดแชร์ = ท่อนสิ่งที่วางลง + ท่อนคำอธิษฐาน
   const BLESS_LETGO = { worry: "ขอให้ปีหน้าใจเบาสบาย", regret: "ขอให้ปีหน้ายิ้มให้ตัวเองได้เต็มที่", tired: "ขอให้ปีหน้าได้พักเต็มอิ่ม" };
   const BLESS_WISH = { love: "มีคนที่รักอยู่ใกล้ ๆ", work: "สิ่งที่ตั้งใจทำผลิดอกออกผล", health: "แข็งแรงสดใสทุกวัน", begin: "ก้าวใหม่พาไปเจอเรื่องดี ๆ" };
   const blessingParts = (a) => [BLESS_LETGO[a.letgo], BLESS_WISH[a.wish]];
@@ -2849,22 +2656,14 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
   function selfCheck() {
     const fails = [];
     const check = (c, m) => { if (!c) fails.push(m); };
-    const keys = Object.keys(TREES);
-    check(keys.length === 16 && new Set(keys.map((k) => TREES[k][0])).size === 16, "ชื่อต้นไม่ครบ 16 หรือซ้ำ");
-    for (const f of Object.keys(Q.friend)) for (const w of Object.keys(Q.wish)) check(TREES[`${f}-${w}`], `ไม่มีต้น ${f}-${w}`);
-    for (const k of keys) check(MATCH[k] && TREES[MATCH[k].key] && MATCH[k].key !== k && MATCH[MATCH[k].key].key === k, `คู่ไม่สมมาตร ${k}`);
-    // ทุก combination ของคำตอบที่มีผลต่อข้อความ
-    for (const path in Q.path) for (const friend in Q.friend) for (const house in Q.house) for (const keepsake in Q.keepsake)
-      for (const letgo in Q.letgo) for (const wish in Q.wish) {
-        const r = result({ name: "ก", birth: "2000-12-31", color: "#c0392b", path, friend, house, keepsake, letgo, wish }, "ดาว");
-        if (/undefined|null|NaN/.test(JSON.stringify(r))) { check(false, "คำทำนายมีค่าว่าง " + [path, friend, house, keepsake, letgo, wish]); return fails; }
-      }
+    check(new Set(Object.values(TREES)).size === 16, "ชื่อต้นไม่ครบ 16 หรือซ้ำ");
+    for (const friend in Q.friend) for (const wish in Q.wish) check(title({ friend, wish }), `ไม่มีต้น ${friend}-${wish}`);
     for (const letgo in Q.letgo) for (const wish in Q.wish) check(!/undefined/.test(blessing({ letgo, wish })), `คำอวยพรไม่ครบ ${letgo}-${wish}`);
-    for (const [, hex] of SCARVES) check(COLORS[colorKey(hex)], "สีไม่มีความหมาย " + hex);
+    for (const [, hex] of SCARVES) check(COLORS[colorKey(hex)], "สีไม่มีคำตอบรับ " + hex);
     return fails;
   }
 
-  window.Quiz = { Q, MONTHS, SCARVES, TREES, blessing, blessingParts, colorReply: (hex) => COLORS[colorKey(hex)][0], result, selfCheck };
+  window.Quiz = { Q, MONTHS, SCARVES, title, blessing, blessingParts, colorReply: (hex) => COLORS[colorKey(hex)], selfCheck };
 })();
 </script>
 <script>
@@ -2934,7 +2733,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     return gr;
   };
 
-  function draw(answers, r) {
+  function draw(answers, title) {
     const C = window.Color, rng = C.rng("card|" + answers.name);
     const cv = document.createElement("canvas");
     cv.width = W;
@@ -2947,11 +2746,11 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     };
     let size = 64;
     probe.font = `400 ${size}px ${SERIF}`;
-    while (size > 48 && probe.measureText(r.title).width > 680) probe.font = `400 ${(size -= 4)}px ${SERIF}`;
+    while (size > 48 && probe.measureText(title).width > 680) probe.font = `400 ${(size -= 4)}px ${SERIF}`;
     const wishes = window.Quiz.blessingParts(answers).map((t) => block(t, 40, 400, SANS, "#2f2230", 1.45));
     const text = [
       block(`ถึง ${answers.name}`, 40, 600, SANS, "#8a2740", 1.4),
-      block(r.title, size, 400, SERIF, "#1f2a4a", 1.45),
+      block(title, size, 400, SERIF, "#1f2a4a", 1.45),
       ...wishes
     ];
 
@@ -3090,10 +2889,10 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
   }
 
   // คืน PNG blob (null ถ้าถูกยกเลิกระหว่างรอ)
-  async function make(answers, r, alive) {
+  async function make(answers, title, alive) {
     await fonts();
     if (!alive()) return null;
-    const cv = draw(answers, r);
+    const cv = draw(answers, title);
     return new Promise((ok, fail) => cv.toBlob((b) => (b ? ok(b) : fail(new Error("toBlob"))), "image/png"));
   }
 
@@ -3101,7 +2900,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 })();
 </script>
 <script>
-/* ตัวเกม: หน้าเปิด → 8 ฉาก → กล่องและต้นไม้ → ผลทำนาย */
+/* ตัวเกม: หน้าเปิด → 8 ฉาก → กล่องและต้นไม้ → คำอวยพร */
 (function () {
   "use strict";
   const KEY = "christmas-quiz:answers";
@@ -3363,7 +3162,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     snapshot();
   }
 
-  /* ----- กล่องและผลทำนาย ----- */
+  /* ----- กล่องและคำอวยพร ----- */
   function enterOpen() {
     const a = state.a;
     bgKey = "";
@@ -3373,7 +3172,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     $("#result").hidden = true;
     $("#btn-open").textContent = `เปิดกล่องของ${a.name}`;
     $("#open-stage").replaceChildren();
-    opening = Opening.mount($("#open-stage"), { ...a }, { onDone: showResult, onPiece: showPiece });
+    opening = Opening.mount($("#open-stage"), { ...a }, { onDone: showResult });
     $("#btn-open").focus({ preventScroll: true });
   }
   function leaveOpen() {
@@ -3392,43 +3191,22 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     if (reduceMotion) opening.finish();
     snapshot();
   }
-  const resultData = () => Quiz.result(state.a, Tree.ORNAMENTS[Number(state.a.birth.split("-")[1]) - 1]);
+  const treeTitle = () => Quiz.title(state.a);
   function showResult() {
     if (state.step !== 9) return;
-    const r = resultData();
     $("#open-pre").hidden = true;
     $("#result").hidden = false;
     $("#result").scrollTop = 0;
     $("#scene-open").className = "done";
-    $("#r-owner").textContent = `ต้นคริสต์มาสของ${state.a.name}`;
-    $("#r-title").textContent = r.title;
-    $("#r-summary").textContent = nb(r.summary);
-    $("#r-fortune").textContent = nb(r.fortune);
-    $("#r-list").replaceChildren(...r.meanings.map(([key, head, text]) => {
-      const li = el("li");
-      li.dataset.k = key;
-      li.tabIndex = -1;
-      li.append(el("strong", "", head), el("span", "", text));
-      return li;
-    }));
-    $("#r-match").textContent = r.match;
-    $("#r-why").textContent = nb(r.why);
+    $("#r-owner").textContent = `ถึง ${state.a.name}`;
+    $("#r-title").textContent = treeTitle();
+    $("#r-bless").replaceChildren(...Quiz.blessingParts(state.a).map((t) => el("span", "", t)));
     $("#copy-msg").textContent = "";
     $("#copy-text").hidden = true;
     $("#r-title").focus({ preventScroll: true });
     prepareStory();
   }
-  function showPiece(key) {
-    for (const li of $("#r-list").children) {
-      const on = li.dataset.k === key;
-      li.classList.toggle("hit", on);
-      if (on) { li.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); li.focus({ preventScroll: true }); }
-    }
-  }
-  function shareText() {
-    const r = resultData();
-    return `ต้นคริสต์มาสของ${state.a.name}: ${r.title}\n${r.summary}\n\n${r.fortune}\n\nต้นที่เข้ากัน: ${r.match}\n(คำทำนายเพื่อความสนุก)\nลองเล่นที่ ${Story.URL}`;
-  }
+  const shareText = () => `ถึง ${state.a.name}\n${treeTitle()}\n${Quiz.blessing(state.a)}\n\nลองเล่นที่ ${Story.URL}`;
   // คัดลอก ถ้าถูกปฏิเสธให้โชว์ข้อความในช่อง box ที่เลือกไว้ให้
   function copy(text, box, msg, okText) {
     const ok = () => { msg.textContent = okText; box.hidden = true; };
@@ -3463,7 +3241,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     dropStory();
     const id = job, alive = () => id === job;
     // รอให้แผงผลเลื่อนขึ้นจบก่อน ค่อยวาด
-    setTimeout(() => Story.make({ ...state.a }, resultData(), alive).then((blob) => {
+    setTimeout(() => Story.make({ ...state.a }, treeTitle(), alive).then((blob) => {
       if (!blob || !alive()) return;
       pic = { blob, url: URL.createObjectURL(blob), file: new File([blob], "christmas-story.png", { type: "image/png" }) };
       drawSheet();
