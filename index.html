@@ -2840,6 +2840,12 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     };
   }
 
+  // คำอวยพรบนการ์ดแชร์ = ท่อนสิ่งที่วางลง + ท่อนคำอธิษฐาน
+  const BLESS_LETGO = { worry: "ขอให้ปีหน้าใจเบาสบาย", regret: "ขอให้ปีหน้ายิ้มให้ตัวเองได้เต็มที่", tired: "ขอให้ปีหน้าได้พักเต็มอิ่ม" };
+  const BLESS_WISH = { love: "มีคนที่รักอยู่ใกล้ ๆ", work: "สิ่งที่ตั้งใจทำผลิดอกออกผล", health: "แข็งแรงสดใสทุกวัน", begin: "ก้าวใหม่พาไปเจอเรื่องดี ๆ" };
+  const blessingParts = (a) => [BLESS_LETGO[a.letgo], BLESS_WISH[a.wish]];
+  const blessing = (a) => blessingParts(a).join(" ");
+
   function selfCheck() {
     const fails = [];
     const check = (c, m) => { if (!c) fails.push(m); };
@@ -2853,21 +2859,21 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
         const r = result({ name: "ก", birth: "2000-12-31", color: "#c0392b", path, friend, house, keepsake, letgo, wish }, "ดาว");
         if (/undefined|null|NaN/.test(JSON.stringify(r))) { check(false, "คำทำนายมีค่าว่าง " + [path, friend, house, keepsake, letgo, wish]); return fails; }
       }
+    for (const letgo in Q.letgo) for (const wish in Q.wish) check(!/undefined/.test(blessing({ letgo, wish })), `คำอวยพรไม่ครบ ${letgo}-${wish}`);
     for (const [, hex] of SCARVES) check(COLORS[colorKey(hex)], "สีไม่มีความหมาย " + hex);
     return fails;
   }
 
-  window.Quiz = { Q, MONTHS, SCARVES, TREES, colorReply: (hex) => COLORS[colorKey(hex)][0], result, selfCheck };
+  window.Quiz = { Q, MONTHS, SCARVES, TREES, blessing, blessingParts, colorReply: (hex) => COLORS[colorKey(hex)][0], result, selfCheck };
 })();
 </script>
 <script>
-/* รูปสตอรี่ 1080x1920: ฉากต้นไม้จาก Opening.story + ตัวหนังสือ */
+/* รูปสตอรี่ 1080x1920: ซองการ์ด การ์ดมีภาพต้น (Opening.story) กับคำอวยพร */
 (function () {
   "use strict";
-  const W = 1080, H = 1920, MAX = 980, SAFE = 250;
+  const W = 1080, H = 1920;
   // ลิงก์จริงของเว็บ ใช้ค่าคงที่ ไม่ใช้ location เพราะหน้าเดียวกันเปิดใน claude.ai ด้วย
   const URL_PLAY = "https://blackenemy.github.io/christmas-night/";
-  const GAP = 6, STICKER = 130; // STICKER = ที่ว่างให้วางสติกเกอร์ลิงก์ของ IG (กว้างเต็มแถว)
   const SERIF = 'Chonburi, "Thonburi", serif', SANS = 'Anuphan, "Thonburi", sans-serif';
   const split = (text, granularity, fallback) => Intl.Segmenter
     ? Array.from(new Intl.Segmenter("th", { granularity }).segment(text), (s) => s.segment) : fallback(text);
@@ -2887,58 +2893,199 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
   }
 
   const fonts = () => !document.fonts ? Promise.resolve() : Promise.race([
-    Promise.all([`84px Chonburi`, `400 34px Anuphan`, `600 40px Anuphan`].map((f) => document.fonts.load(f, "กA"))).catch(() => {}),
+    Promise.all([`64px Chonburi`, `400 40px Anuphan`, `600 40px Anuphan`].map((f) => document.fonts.load(f, "กA"))).catch(() => {}),
     new Promise((ok) => setTimeout(ok, 2000))
   ]);
 
+  // สีซอง = สีผ้าพันคอ บีบความสว่างให้ไม่กลืนทั้งกระดาษครีมและฟ้ากลางคืน และให้ตัวหนังสือบนซองอ่านออก
+  const lum = (hsl) => {
+    const c = document.createElement("canvas").getContext("2d");
+    c.fillStyle = hsl;
+    const n = parseInt(c.fillStyle.slice(1), 16);
+    return [n >> 16, (n >> 8) & 255, n & 255].reduce((sum, v, i) => sum + [0.2126, 0.7152, 0.0722][i] * Math.pow((v / 255 + 0.055) / 1.055, 2.4), 0);
+  };
+  function envelopeColor(hex) {
+    const C = window.Color, c = C.hexToHsl(hex);
+    let base = { h: c.s < 0.12 ? 215 : c.h, s: c.s < 0.12 ? 0.22 : Math.min(0.68, Math.max(0.32, c.s)), l: Math.min(0.72, Math.max(0.42, c.l)) };
+    for (;;) {
+      const y = lum(C.hsl(base)), white = 1.05 / (y + 0.05), dark = (y + 0.05) / (lum("#1d1020") + 0.05);
+      if (Math.max(white, dark) >= 4.6) return { base, ink: white >= dark ? "#ffffff" : "#1d1020" };
+      base = C.shift(base, { l: -0.02 });
+    }
+  }
+
+  const SKY = { forest: ["#06141a", "#14403a"], sea: ["#06132a", "#14466a"], city: ["#130a28", "#4a2560"], mountain: ["#0a0e2c", "#323878"] };
+
+  function path(g, fill, points, close = true) {
+    g.beginPath();
+    points.forEach((p, i) => (p.length === 4 ? g.quadraticCurveTo(...p) : i ? g.lineTo(...p) : g.moveTo(...p)));
+    if (close) g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+  }
+  function shadow(g, color, blur, dy = 0) {
+    g.shadowColor = color;
+    g.shadowBlur = blur;
+    g.shadowOffsetY = dy;
+  }
+  const lin = (g, y0, y1, a, b) => {
+    const gr = g.createLinearGradient(0, y0, 0, y1);
+    gr.addColorStop(0, a);
+    gr.addColorStop(1, b);
+    return gr;
+  };
+
   function draw(answers, r) {
-    const probe = document.createElement("canvas").getContext("2d");
-    const block = (text, size, weight, family, color, lead = 1.34) => {
-      probe.font = `${weight} ${size}px ${family}`;
-      return { lines: wrap(probe, text, MAX), font: probe.font, color, lh: Math.round(size * lead), size };
-    };
-    const owner = block(`ต้นคริสต์มาสของ${answers.name}`, 40, 600, SANS, "#ffe3a8", 1.35);
-    let size = 88;
-    probe.font = `400 ${size}px ${SERIF}`;
-    while (size > 68 && probe.measureText(r.title).width > MAX) probe.font = `400 ${(size -= 4)}px ${SERIF}`;
-    const title = block(r.title, size, 400, SERIF, "#fff8ec", 1.3);
-    const body = [
-      block(r.summary, 38, 600, SANS, "#ffffff"),
-      block(r.fortune, 34, 400, SANS, "#eef0ff"),
-      block(`ต้นที่เข้ากัน: ${r.match}`, 36, 600, SANS, "#ffd98f"),
-      block("คำทำนายเพื่อความสนุก", 28, 400, SANS, "#cfd2ee"),
-      block("มาเปิดกล่องดูต้นของคุณ", 38, 600, SANS, "#ffffff"),
-      block(URL_PLAY.replace(/^https:\/\/|\/$/g, ""), 38, 600, SANS, "#ffd98f")
-    ];
-    const height = (list) => list.reduce((n, b) => n + b.lines.length * b.lh, 0);
-    const bodyTop = H - SAFE - STICKER - height(body) - GAP * (body.length - 1);
-    const headBottom = SAFE + height([owner, title]);
-    // ต้นอยู่ระหว่างหัวกับเนื้อ (หน่วยของฉาก = ครึ่งพิกเซล) ยอดดาวโผล่เหนือ tip ราว 40px
-    const cv = window.Opening.story(answers, (headBottom + 50) / 2, Math.min(1240, bodyTop - 24) / 2);
+    const C = window.Color, rng = C.rng("card|" + answers.name);
+    const cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
     const g = cv.getContext("2d");
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    const shade = (y0, y1, stops) => {
-      const gr = g.createLinearGradient(0, y0, 0, y1);
-      stops.forEach(([o, a]) => gr.addColorStop(o, `rgba(8,11,34,${a})`));
-      g.fillStyle = gr;
-      g.fillRect(0, y0, W, y1 - y0);
+    const probe = document.createElement("canvas").getContext("2d");
+    const block = (text, size, weight, family, color, lead) => {
+      probe.font = `${weight} ${size}px ${family}`;
+      return { lines: wrap(probe, text, 680), font: probe.font, color, lh: Math.round(size * lead) };
     };
-    shade(0, headBottom + 90, [[0, 0.75], [0.75, 0.45], [1, 0]]);
-    shade(bodyTop - 56, H, [[0, 0], [56 / (H - bodyTop + 56), 0.86], [1, 0.95]]);
+    let size = 64;
+    probe.font = `400 ${size}px ${SERIF}`;
+    while (size > 48 && probe.measureText(r.title).width > 680) probe.font = `400 ${(size -= 4)}px ${SERIF}`;
+    const wishes = window.Quiz.blessingParts(answers).map((t) => block(t, 40, 400, SANS, "#2f2230", 1.45));
+    const text = [
+      block(`ถึง ${answers.name}`, 40, 600, SANS, "#8a2740", 1.4),
+      block(r.title, size, 400, SERIF, "#1f2a4a", 1.45),
+      ...wishes
+    ];
+
+    // ฟ้าตามเส้นทาง กองหิมะ และหิมะโปรย
+    g.fillStyle = lin(g, 0, H, ...SKY[answers.path]);
+    g.fillRect(0, 0, W, H);
+    const halo = g.createRadialGradient(W / 2, 700, 0, W / 2, 700, 900);
+    halo.addColorStop(0, "rgba(255,226,170,.2)");
+    halo.addColorStop(1, "rgba(255,226,170,0)");
+    g.fillStyle = halo;
+    g.fillRect(0, 0, W, H);
+    path(g, lin(g, 1600, H, "#aab8e0", "#5d6a9c"), [[0, 1700], [270, 1610, 560, 1690], [830, 1760, W, 1660], [W, H], [0, H]]);
+    for (let i = 0; i < 190; i++) {
+      g.fillStyle = `rgba(255,255,255,${0.2 + rng() * 0.6})`;
+      g.beginPath();
+      g.arc(rng() * W, rng() * H, 1.5 + Math.pow(rng(), 3) * 6, 0, 7);
+      g.fill();
+    }
+
+    const env = envelopeColor(answers.color);
+    const tone = (d) => C.hsl(C.shift(env.base, { l: d }));
+    const L = 40, R = 1040, TOP = 1270, MID = 1400, BOTTOM = 1780, CX = W / 2;
+
+    // ฝาเปิดด้านหลัง + ซับในลายจุดหิมะ
+    const flap = (inset) => [[L + inset, TOP], [250, 700 + inset * 2, CX, 690 + inset * 2], [830, 700 + inset * 2, R - inset, TOP]];
+    g.save();
+    shadow(g, "rgba(0,0,0,.45)", 40, 10);
+    path(g, tone(-0.06), flap(0));
+    g.restore();
+    g.save();
+    path(g, tone(-0.2), flap(22));
+    g.clip();
+    g.fillStyle = "rgba(255,232,180,.75)";
+    for (let y = 700, row = 0; y < TOP; y += 44, row++) {
+      for (let x = L + (row % 2) * 29; x < R; x += 58) {
+        g.beginPath();
+        g.arc(x, y, row % 2 ? 3.5 : 5, 0, 7);
+        g.fill();
+      }
+    }
+    g.restore();
+    g.fillStyle = tone(-0.24);
+    g.fillRect(L, TOP, R - L, BOTTOM - TOP);
+
+    // การ์ด
+    const cardX = 150, cardW = 780, cardY = 270;
+    g.save();
+    shadow(g, "rgba(0,0,0,.5)", 46, 14);
+    g.fillStyle = lin(g, cardY, 1600, "#fffaf0", "#f3e8d0");
+    g.beginPath();
+    g.roundRect ? g.roundRect(cardX, cardY, cardW, 1300, 22) : g.rect(cardX, cardY, cardW, 1300);
+    g.fill();
+    g.restore();
+    g.strokeStyle = "rgba(176,132,60,.55)";
+    g.lineWidth = 3;
+    g.strokeRect(cardX + 16, cardY + 16, cardW - 32, 1300);
+
+    // ภาพต้น: กรอบโค้งบน ครอปจากฉากเดียวกับในเกมโดยย่อเท่ากันสองแกน
+    const height = text.reduce((n, b) => n + b.lines.length * b.lh, 0);
+    const textTop = TOP + 14 - height;
+    const px = cardX + 40, py = cardY + 40, pw = cardW - 80, ph = textTop - 20 - py;
+    const cropW = 960, cropH = Math.round(cropW * ph / pw);
+    const tip = 330, S = (cropH - 150) / 2.22; // หน่วยของฉาก = 2px: เผื่อยอดดาว 90px ใต้โคน 60px
+    const art = window.Opening.story(answers, tip, tip + 1.11 * S);
+    const arch = () => {
+      g.beginPath();
+      g.moveTo(px, py + ph);
+      g.lineTo(px, py + 200);
+      g.bezierCurveTo(px, py + 60, px + pw * 0.22, py, px + pw / 2, py);
+      g.bezierCurveTo(px + pw * 0.78, py, px + pw, py + 60, px + pw, py + 200);
+      g.lineTo(px + pw, py + ph);
+      g.closePath();
+    };
+    g.save();
+    arch();
+    g.clip();
+    g.drawImage(art, (W - cropW) / 2, tip * 2 - 90, cropW, cropH, px, py, pw, ph);
+    g.restore();
+    arch();
+    g.strokeStyle = "#c99a4e";
+    g.lineWidth = 6;
+    g.stroke();
+
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.shadowColor = "rgba(0,0,0,.6)";
-    g.shadowBlur = 10;
-    let y = SAFE;
-    const put = (b) => {
+    let y = textTop;
+    for (const b of text) {
       g.font = b.font;
       g.fillStyle = b.color;
-      for (const line of b.lines) { g.fillText(line, W / 2, y + b.lh / 2, MAX); y += b.lh; }
+      for (const line of b.lines) { g.fillText(line, CX, y + b.lh / 2, 680); y += b.lh; }
+    }
+
+    // ด้านหน้าซอง: พับสามเหลี่ยมซ้าย ขวา ล่าง บังขอบล่างการ์ด
+    const flapShape = (fill, points) => {
+      g.save();
+      shadow(g, "rgba(0,0,0,.35)", 22, -3);
+      path(g, fill, points);
+      g.restore();
+      g.strokeStyle = "rgba(255,255,255,.28)";
+      g.lineWidth = 2.5;
+      g.stroke();
     };
-    put(owner);
-    put(title);
-    y = bodyTop;
-    for (const b of body) { put(b); y += GAP; }
+    flapShape(tone(-0.04), [[L, TOP], [CX + 40, MID + 60], [L, BOTTOM]]);
+    flapShape(tone(-0.04), [[R, TOP], [CX - 40, MID + 60], [R, BOTTOM]]);
+    flapShape(C.hsl(env.base), [[L, BOTTOM], [CX - 70, MID + 20], [CX, MID - 14, CX + 70, MID + 20], [R, BOTTOM]]);
+
+    // ตราครั่งรูปดาว
+    const red = env.base.h < 25 || env.base.h > 335;
+    const wax = red ? ["#f4cf6a", "#b98a24", "#fff0bd"] : ["#c23a4e", "#7d1830", "#ffd9c2"];
+    const sy = MID + 6;
+    g.save();
+    shadow(g, "rgba(0,0,0,.45)", 16, 6);
+    g.fillStyle = lin(g, sy - 58, sy + 58, wax[0], wax[1]);
+    g.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const a = (i / 40) * Math.PI * 2, k = 55 + Math.sin(a * 7) * 3 + Math.sin(a * 3 + 1) * 3;
+      g.lineTo(CX + Math.cos(a) * k, sy + Math.sin(a) * k);
+    }
+    g.fill();
+    g.restore();
+    g.strokeStyle = "rgba(0,0,0,.22)";
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(CX, sy, 40, 0, 7);
+    g.stroke();
+    path(g, wax[2], Array.from({ length: 10 }, (_, i) => {
+      const a = (i / 10) * Math.PI * 2 - Math.PI / 2, k = i % 2 ? 12 : 28;
+      return [CX + Math.cos(a) * k, sy + Math.sin(a) * k];
+    }));
+
+    // ลิงก์บนหน้าซอง ใต้ลงไป (y 1530-1670) ปล่อยว่างไว้วางสติกเกอร์ลิงก์ของ IG
+    g.font = `600 40px ${SANS}`;
+    g.fillStyle = env.ink;
+    g.fillText(URL_PLAY.replace(/^https:\/\/|\/$/g, ""), CX, 1497, 820);
     return cv;
   }
 
