@@ -263,10 +263,11 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 #share { width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 14px 16px 12px; border: 1px solid rgba(255, 217, 143, 0.4); border-radius: 18px; background: #141838; color: var(--ink); text-align: center; overflow-y: auto; }
 #share::backdrop { background: rgba(5, 6, 15, 0.82); }
 #share h2 { margin: 0 0 10px; font-size: 19px; color: #ffd98f; }
-#share img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 230px); min-height: 200px; border-radius: 10px; }
+#share img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 330px); min-height: 200px; border-radius: 10px; }
 #share img[hidden] { display: none; }
 #share p { margin: 10px 0 0; font-size: 15px; }
 #share .actions { margin: 10px 0 0; }
+#share-url { width: 100%; margin-top: 8px; font-size: 14px; border: 0; border-radius: 10px; padding: 10px; background: #fff8f0; color: #2a0a12; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -333,8 +334,10 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
       <div class="actions">
         <button type="button" id="share-go" hidden>แชร์รูป</button>
         <button type="button" id="share-save" hidden>บันทึกรูป</button>
+        <button type="button" id="share-link">คัดลอกลิงก์</button>
         <button type="button" class="link" id="share-close">ปิด</button>
       </div>
+      <input id="share-url" readonly aria-label="ลิงก์สำหรับคัดลอก" hidden>
       <p id="share-msg" role="status"></p>
     </dialog>
   </section>
@@ -2861,7 +2864,10 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 /* รูปสตอรี่ 1080x1920: ฉากต้นไม้จาก Opening.story + ตัวหนังสือ */
 (function () {
   "use strict";
-  const W = 1080, H = 1920, MAX = 940, SAFE = 250;
+  const W = 1080, H = 1920, MAX = 980, SAFE = 250;
+  // ลิงก์จริงของเว็บ ใช้ค่าคงที่ ไม่ใช้ location เพราะหน้าเดียวกันเปิดใน claude.ai ด้วย
+  const URL_PLAY = "https://blackenemy.github.io/christmas-night/";
+  const GAP = 6, STICKER = 130; // STICKER = ที่ว่างให้วางสติกเกอร์ลิงก์ของ IG (กว้างเต็มแถว)
   const SERIF = 'Chonburi, "Thonburi", serif', SANS = 'Anuphan, "Thonburi", sans-serif';
   const split = (text, granularity, fallback) => Intl.Segmenter
     ? Array.from(new Intl.Segmenter("th", { granularity }).segment(text), (s) => s.segment) : fallback(text);
@@ -2887,7 +2893,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
 
   function draw(answers, r) {
     const probe = document.createElement("canvas").getContext("2d");
-    const block = (text, size, weight, family, color, lead = 1.42) => {
+    const block = (text, size, weight, family, color, lead = 1.34) => {
       probe.font = `${weight} ${size}px ${family}`;
       return { lines: wrap(probe, text, MAX), font: probe.font, color, lh: Math.round(size * lead), size };
     };
@@ -2900,13 +2906,15 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
       block(r.summary, 38, 600, SANS, "#ffffff"),
       block(r.fortune, 34, 400, SANS, "#eef0ff"),
       block(`ต้นที่เข้ากัน: ${r.match}`, 36, 600, SANS, "#ffd98f"),
-      block("คำทำนายเพื่อความสนุก", 28, 400, SANS, "#cfd2ee")
+      block("คำทำนายเพื่อความสนุก", 28, 400, SANS, "#cfd2ee"),
+      block("มาเปิดกล่องดูต้นของคุณ", 38, 600, SANS, "#ffffff"),
+      block(URL_PLAY.replace(/^https:\/\/|\/$/g, ""), 38, 600, SANS, "#ffd98f")
     ];
     const height = (list) => list.reduce((n, b) => n + b.lines.length * b.lh, 0);
-    const bodyTop = H - SAFE - height(body) - 18 * (body.length - 1);
+    const bodyTop = H - SAFE - STICKER - height(body) - GAP * (body.length - 1);
     const headBottom = SAFE + height([owner, title]);
     // ต้นอยู่ระหว่างหัวกับเนื้อ (หน่วยของฉาก = ครึ่งพิกเซล) ยอดดาวโผล่เหนือ tip ราว 40px
-    const cv = window.Opening.story(answers, (headBottom + 70) / 2, Math.min(1240, bodyTop - 24) / 2);
+    const cv = window.Opening.story(answers, (headBottom + 50) / 2, Math.min(1240, bodyTop - 24) / 2);
     const g = cv.getContext("2d");
     g.setTransform(1, 0, 0, 1, 0, 0);
     const shade = (y0, y1, stops) => {
@@ -2930,7 +2938,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     put(owner);
     put(title);
     y = bodyTop;
-    for (const b of body) { put(b); y += 18; }
+    for (const b of body) { put(b); y += GAP; }
     return cv;
   }
 
@@ -2942,7 +2950,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     return new Promise((ok, fail) => cv.toBlob((b) => (b ? ok(b) : fail(new Error("toBlob"))), "image/png"));
   }
 
-  window.Story = { make };
+  window.Story = { make, URL: URL_PLAY };
 })();
 </script>
 <script>
@@ -3272,11 +3280,11 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
   }
   function shareText() {
     const r = resultData();
-    return `ต้นคริสต์มาสของ${state.a.name}: ${r.title}\n${r.summary}\n\n${r.fortune}\n\nต้นที่เข้ากัน: ${r.match}\n(คำทำนายเพื่อความสนุก)`;
+    return `ต้นคริสต์มาสของ${state.a.name}: ${r.title}\n${r.summary}\n\n${r.fortune}\n\nต้นที่เข้ากัน: ${r.match}\n(คำทำนายเพื่อความสนุก)\nลองเล่นที่ ${Story.URL}`;
   }
-  function copyResult() {
-    const text = shareText(), box = $("#copy-text"), msg = $("#copy-msg");
-    const ok = () => { msg.textContent = "คัดลอกแล้ว นำไปวางส่งให้เพื่อนได้เลย"; box.hidden = true; };
+  // คัดลอก ถ้าถูกปฏิเสธให้โชว์ข้อความในช่อง box ที่เลือกไว้ให้
+  function copy(text, box, msg, okText) {
+    const ok = () => { msg.textContent = okText; box.hidden = true; };
     const fallback = () => {
       box.value = text;
       box.hidden = false;
@@ -3284,11 +3292,14 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
       let done = false;
       try { done = document.execCommand("copy"); } catch (e) { /* ให้คัดลอกเอง */ }
       if (done) ok();
-      else msg.textContent = "คัดลอกอัตโนมัติไม่ได้ แตะค้างที่ข้อความด้านล่างเพื่อคัดลอก";
+      else { msg.textContent = "คัดลอกอัตโนมัติไม่ได้ แตะค้างที่ข้อความในช่องเพื่อคัดลอก"; box.scrollIntoView({ block: "nearest" }); msg.scrollIntoView({ block: "nearest" }); }
     };
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
     else fallback();
   }
+  const copyResult = () => copy(shareText(), $("#copy-text"), $("#copy-msg"), "คัดลอกแล้ว นำไปวางส่งให้เพื่อนได้เลย");
+  const copyLink = () => copy(Story.URL, $("#share-url"), $("#share-msg"), "คัดลอกลิงก์แล้ว");
+
   /* ----- แชร์ลงสตอรี่ ----- */
   let pic = null, job = 0, picFail = false; // pic = { blob, url, file }
   let downloads = window.claude ? null : undefined; // undefined = เบราว์เซอร์ปกติ ใช้ <a download>
@@ -3315,13 +3326,14 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     const img = $("#share-img");
     if (pic && img.getAttribute("src") !== pic.url) img.src = pic.url;
     img.hidden = !pic;
-    $("#share-hint").textContent = pic ? "บันทึกรูปแล้วเปิด Instagram เลือกสตอรี่ แล้วใส่รูปนี้"
+    $("#share-hint").textContent = pic ? "บันทึกรูป (หรือแตะค้างที่รูป) ใส่รูปในสตอรี่ แล้วเพิ่มสติกเกอร์ลิงก์ วางลิงก์นี้ให้เพื่อนกดเข้ามาเล่น"
       : picFail ? "สร้างรูปไม่สำเร็จ ใช้ปุ่มคัดลอกข้อความแทนได้" : "กำลังสร้างรูป…";
     $("#share-go").hidden = !(pic && navigator.canShare?.({ files: [pic.file] }));
     $("#share-save").hidden = !pic || downloads === null;
   }
   function openSheet() {
     $("#share-msg").textContent = "";
+    $("#share-url").hidden = true;
     drawSheet();
     $("#share").showModal();
   }
@@ -3372,6 +3384,7 @@ button.choice.hot:hover { transform: none; background: rgba(255, 225, 150, 0.18)
     $("#btn-share").addEventListener("click", openSheet);
     $("#share-go").addEventListener("click", sharePic);
     $("#share-save").addEventListener("click", savePic);
+    $("#share-link").addEventListener("click", copyLink);
     $("#share-close").addEventListener("click", () => $("#share").close());
     $("#share").addEventListener("close", () => $("#btn-share").focus({ preventScroll: true }));
     $("#btn-again").addEventListener("click", () => { state.a = {}; go(0, -1); });
